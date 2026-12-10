@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  
+  <title>Frontend Mentor | Results summary component</title>
+
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <style>
+    @font-face {
+      font-family: 'HankenGrotesk';
+      src: url('./assets/fonts/HankenGrotesk-VariableFont_wght.ttf') format('woff2');
+      font-weight: 500 800;
+    }
+
+    :root {
+      --primary-light-red: hsl(0, 100%, 67%);
+      --primary-orangey-yellow: hsl(39, 100%, 56%);
+      --primary-green-teal: hsl(166, 100%, 37%);
+      --primary-cobalt-blue: hsl(234, 85%, 45%);
+
+      --gradient-light-slate-blue-bg: hsl(252, 100%, 67%);
+      --gradient-light-royal-blue-bg: hsl(241, 81%, 54%);
+      --gradient-violet-blue-circle: hsla(256, 72%, 46%);
+      --gradient-persian-blue-circle: hsla(241, 72%, 46%);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #ecf2ff;
+      font-family: HankenGrotesk;
+
+      > main {
+        height: 100vh;
+        display: grid;
+        place-items: center;
+      }
+    }
+
+    p {
+      font-size: 18px;
+    }  
+
+    article {
+      height: 21lh;
+      display: flex;
+      border-radius: 40px;
+      background: white;
+
+      > section {
+        width: calc(30ch + 80px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        background: linear-gradient(
+          var(--gradient-light-slate-blue-bg),
+          var(--gradient-light-royal-blue-bg)
+        );
+        padding: 20px;
+        border-radius: 40px;
+        color: white;
+
+        h1 {
+          font-size: larger;
+          color: #ccc5ff;
+        }
+
+        h1 + div {
+          width: 8.5lh;
+          height: 8.5lh;
+          margin: 0.5lh 0 1lh 0;
+          border-radius: 50%;
+          display: grid;
+          place-items: center;
+
+          background: linear-gradient(
+            var(--gradient-violet-blue-circle),
+            transparent
+          );
+
+          > p {
+            color: #897dff;
+            font-weight: 800;
+
+            > span {
+              color: white;
+              font-size: 4rem;
+              font-weight: 800;
+            }
+          }
+        }
+
+        > p:first-of-type {
+          margin: 0;
+          font-weight: 700;
+        }
+
+        > p:nth-of-type(2) {
+          width: 25ch;
+          color: #c3bfff;
+        }
+      }
+      
+      > div {
+        flex-grow: 1;
+        padding: 20px 40px;
+        display: flex;
+        flex-direction: column;
+        font-size: larger;
+
+        > section {
+          > h2 {
+            font-size: larger;
+            margin-bottom: 1lh;
+          }
+
+          > dl {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+          
+            > div:has(> dt) {
+              height: 2lh;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              padding: 12px;
+              border-radius: 10px;
+
+              > dt {
+                font-size: large;
+                display: flex;
+                align-items: center;
+                gap: 16px;
+
+                > img {
+                  width: 1.2lh;
+                  height: 1.2lh;
+                }
+              }
+            }
+
+            > div:first-of-type {
+              background: hsl(0, 100%, 67%, 4%);
+
+              > dt {
+                color: var(--primary-light-red);
+              }
+            }
+
+            > div:nth-of-type(2) {
+              background: hsl(39, 100%, 56%, 4%);
+
+              > dt {
+                color: var(--primary-orangey-yellow);
+              }
+            }
+
+            > div:nth-of-type(3) {
+              background: hsl(166, 100%, 37%, 4%);
+
+              > dt {
+                color: var(--primary-green-teal);
+              }
+            }
+
+            > div:nth-of-type(4) {
+              background: hsl(234, 85%, 45%, 4%);
+
+              > dt {
+                color: var(--primary-cobalt-blue);
+              }
+            }
+          }
+        }
+      }
+    }
+
+    div:has(> button) {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+
+      button {
+        width: 100%;
+        height: 2.5lh;
+        margin-top: 1lh;
+        border: 0;
+        border-radius: 30px;
+        background: #303b59;
+        color: white;
+        font-size: large;
+        cursor: pointer;
+
+        &:hover {
+          background: linear-gradient(
+            var(--gradient-light-slate-blue-bg),
+            var(--gradient-light-royal-blue-bg)
+          );
+        }
+      }
+    }
+
+    @media (width < 770px) {
+      article {
+        min-height: 100%;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        border-bottom-left-radius: initial;
+        border-bottom-right-radius: initial;
+      }
+
+      article > section {
+        width: 100%;
+        border-top-left-radius: initial;
+        border-top-right-radius: initial;
+      }
+
+      article > div {
+        width: 100%;
+      }
+
+      article > div > section {
+        width: 100%;
+      }
+
+      body {
+        background: white;
+      }
+    }
+
+    /*.attribution { font-size: 0.6875rem; text-align: center; }
+    .attribution a { color: hsl(228, 45%, 44%); }*/
+  </style>
+</head>
+<body>
+  <main>
+    <article>
+      <section>
+        <h1>Your Result</h1>
+        <div>
+          <p>
+            <span>76</span><br>
+            of 100
+          </p>
+        </div>
+        <p>Great</p>
+        <p>You scored higher than 65% of the people who have taken these tests.</p>
+      </section>
+      <div>
+        <section>
+          <h2>Summary</h2>
+          <dl id="data-list">
+            <p>Please wait, your score hasn't loaded yet.</p>
+          </dl>
+        </section>
+        <div>
+          <button>Continue</button>
+        </div>
+      </div>
+    </article>
+  </main>
+  <!--<footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
+    Coded by <a href="#">premysl1</a>.
+  </footer>-->
+  <script>
+    function createAbility(category, score, src) {
+      const div = document.createElement(`div`);  
+      const dt = document.createElement(`dt`);  
+      const img = document.createElement(`img`);  
+      const dd = document.createElement(`dd`);  
+      const span = document.createElement(`span`);  
+          
+      div.append(dt, dd);
+      dt.append(img, category);
+      dd.append(span);
+      
+      span.textContent = String(score) + ` / 100`;
+      img.setAttribute(`src`, src);
+      
+      return div;
+    }
+
+    async function getData() {
+      const response = await fetch("./data.json");
+      return await response.json();
+    }
+
+    const dataList = document.getElementById(`data-list`);
+    getData().then(data => {
+      dataList.innerHTML = ``;
+      data.forEach(({ category, score, icon }) => {
+        dataList.append(createAbility(category, score, icon));
+      });
+    });
+  </script>
+</body>
+</html>
